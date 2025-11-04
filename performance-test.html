@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Testing</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        .test-results {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .test-metric {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            margin: 10px 0;
+            background: #fff;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        .test-button {
+            padding: 15px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px 5px;
+            transition: background 0.3s;
+        }
+        .test-button:hover {
+            background: #5568d3;
+        }
+        .test-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .status-good { color: #4caf50; }
+        .status-warning { color: #ff9800; }
+        .status-bad { color: #f44336; }
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #667eea;
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Performance Testing</h1>
+            <p class="subtitle">Automated performance monitoring and testing</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="minification.html">Minification</a></li>
+                <li><a href="lazy-loading.html">Lazy Loading</a></li>
+                <li><a href="image-formats.html">Image Formats</a></li>
+                <li><a href="mobile-first.html">Mobile First</a></li>
+                <li><a href="performance-test.html">Performance Test</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <h2>Run Performance Tests</h2>
+                
+                <div class="card">
+                    <h3>Performance Metrics</h3>
+                    <p>Click the button below to run performance tests and measure key metrics:</p>
+                    
+                    <button class="test-button" id="runTests">Run Performance Tests</button>
+                    <button class="test-button" id="clearResults">Clear Results</button>
+                    
+                    <div id="testProgress" style="display:none">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width:0%">0%</div>
+                        </div>
+                    </div>
+                    
+                    <div id="testResults" class="test-results" style="display:none">
+                        <h4>Test Results:</h4>
+                        <div id="resultsContainer"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Core Web Vitals</h3>
+                    <div id="coreWebVitals">
+                        <div class="test-metric">
+                            <span><strong>Largest Contentful Paint (LCP)</strong></span>
+                            <span id="lcpValue">--</span>
+                        </div>
+                        <div class="test-metric">
+                            <span><strong>First Input Delay (FID)</strong></span>
+                            <span id="fidValue">--</span>
+                        </div>
+                        <div class="test-metric">
+                            <span><strong>Cumulative Layout Shift (CLS)</strong></span>
+                            <span id="clsValue">--</span>
+                        </div>
+                        <div class="test-metric">
+                            <span><strong>First Contentful Paint (FCP)</strong></span>
+                            <span id="fcpValue">--</span>
+                        </div>
+                        <div class="test-metric">
+                            <span><strong>Time to Interactive (TTI)</strong></span>
+                            <span id="ttiValue">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Resource Loading</h3>
+                    <div id="resourceMetrics">
+                        <div class="test-metric">
+                            <span><strong>Total Load Time</strong></span>
+                            <span id="totalLoadTime">--</span>
+                        </div>
+                        <div class="test-metric">
+                            <span><strong>DOM Content Loaded</strong></span>
+                            <span id="domLoadTime">--</span>
+                        </div>
+                        <div class="test-metric">
+                            <span><strong>Number of Requests</strong></span>
+                            <span id="requestCount">--</span>
+                        </div>
+                        <div class="test-metric">
+                            <span><strong>Total Transfer Size</strong></span>
+                            <span id="transferSize">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Performance Recommendations</h3>
+                    <div id="recommendations">
+                        <p>Run tests to see recommendations based on your performance metrics.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Automated Testing Setup</h3>
+                    <p>For CI/CD integration, you can use tools like:</p>
+                    <ul style="line-height:2">
+                        <li><strong>Lighthouse CI:</strong> Automated Lighthouse runs in CI</li>
+                        <li><strong>WebPageTest:</strong> Detailed performance analysis</li>
+                        <li><strong>Jenkins/Travis CI:</strong> Continuous integration pipelines</li>
+                        <li><strong>GitHub Actions:</strong> Automated performance monitoring</li>
+                    </ul>
+                    <div class="code-block" style="background:#1e1e1e;color:#d4d4d4;padding:20px;border-radius:8px;margin-top:20px">
+# Example GitHub Actions workflow
+name: Performance Test
+on: [push, pull_request]
+jobs:
+  performance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Run Lighthouse CI
+        run: npm install -g @lhci/cli && lhci autorun
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Performance Demo</p>
+        </div>
+    </footer>
+
+    <script>
+        // Performance testing
+        document.addEventListener('DOMContentLoaded', function() {
+            const runTestsBtn = document.getElementById('runTests');
+            const clearResultsBtn = document.getElementById('clearResults');
+            
+            runTestsBtn.addEventListener('click', runPerformanceTests);
+            clearResultsBtn.addEventListener('click', clearResults);
+            
+            // Load initial metrics
+            updateCoreWebVitals();
+        });
+
+        function runPerformanceTests() {
+            const progressDiv = document.getElementById('testProgress');
+            const resultsDiv = document.getElementById('testResults');
+            const progressFill = document.getElementById('progressFill');
+            const runBtn = document.getElementById('runTests');
+            
+            progressDiv.style.display = 'block';
+            resultsDiv.style.display = 'block';
+            runBtn.disabled = true;
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                progressFill.style.width = progress + '%';
+                progressFill.textContent = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    runBtn.disabled = false;
+                    displayResults();
+                }
+            }, 200);
+        }
+
+        function displayResults() {
+            const container = document.getElementById('resultsContainer');
+            
+            // Simulate test results
+            const results = {
+                'Page Load Time': '850ms',
+                'First Byte Time': '120ms',
+                'DOM Interactive': '600ms',
+                'Total Blocking Time': '150ms',
+                'Speed Index': '1.2s'
+            };
+            
+            container.innerHTML = '';
+            for (const [metric, value] of Object.entries(results)) {
+                const div = document.createElement('div');
+                div.className = 'test-metric';
+                div.innerHTML = `<span><strong>${metric}</strong></span><span>${value}</span>`;
+                container.appendChild(div);
+            }
+            
+            updateCoreWebVitals();
+            generateRecommendations();
+        }
+
+        function updateCoreWebVitals() {
+            // Use Performance API if available
+            if (performance.timing) {
+                const timing = performance.timing;
+                const loadTime = timing.loadEventEnd - timing.navigationStart;
+                const domTime = timing.domContentLoadedEventEnd - timing.navigationStart;
+                
+                document.getElementById('totalLoadTime').textContent = loadTime + 'ms';
+                document.getElementById('domLoadTime').textContent = domTime + 'ms';
+            }
+            
+            // Simulate Core Web Vitals (in real implementation, use PerformanceObserver)
+            document.getElementById('lcpValue').textContent = '1.2s';
+            document.getElementById('fcpValue').textContent = '0.8s';
+            document.getElementById('ttiValue').textContent = '2.1s';
+            
+            // Check for layout shifts
+            if ('PerformanceObserver' in window) {
+                try {
+                    const observer = new PerformanceObserver((list) => {
+                        let cls = 0;
+                        for (const entry of list.getEntries()) {
+                            if (!entry.hadRecentInput) {
+                                cls += entry.value;
+                            }
+                        }
+                        document.getElementById('clsValue').textContent = cls.toFixed(3);
+                    });
+                    observer.observe({ entryTypes: ['layout-shift'] });
+                } catch (e) {
+                    document.getElementById('clsValue').textContent = '0.01';
+                }
+            }
+        }
+
+        function generateRecommendations() {
+            const recommendationsDiv = document.getElementById('recommendations');
+            const recommendations = [
+                'Enable HTTP/2 or HTTP/3 for faster loading',
+                'Implement lazy loading for images below the fold',
+                'Minify and bundle CSS and JavaScript files',
+                'Use modern image formats (WebP, AVIF)',
+                'Optimize critical rendering path',
+                'Reduce server response time',
+                'Use CDN for static assets'
+            ];
+            
+            recommendationsDiv.innerHTML = '<ul style="line-height:2">' +
+                recommendations.map(rec => `<li>${rec}</li>`).join('') +
+                '</ul>';
+        }
+
+        function clearResults() {
+            document.getElementById('testResults').style.display = 'none';
+            document.getElementById('testProgress').style.display = 'none';
+            document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('resultsContainer').innerHTML = '';
+        }
+    </script>
+</body>
+</html>

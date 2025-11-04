@@ -1,23 +1,29 @@
-# OS files
-.DS_Store
-Thumbs.db
-desktop.ini
+# Dependencies
+node_modules/
+package-lock.json
 
-# Editor files
+# Build outputs
+dist/
+build/
+
+# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
-*~
+
+# OS
+.DS_Store
+Thumbs.db
 
 # Logs
 *.log
 npm-debug.log*
 
+# Environment
+.env
+.env.local
+
 # Temporary files
 *.tmp
-*.temp
-
-# Build files (if any)
-dist/
-build/
+.cache/

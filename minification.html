@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minification & Bundling Demo</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        .comparison-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .code-block.minified {
+            background: #2d2d2d;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+        @media (max-width: 768px) {
+            .comparison-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Minification & Bundling Demo</h1>
+            <p class="subtitle">Compare file sizes before and after optimization</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="minification.html">Minification</a></li>
+                <li><a href="lazy-loading.html">Lazy Loading</a></li>
+                <li><a href="image-formats.html">Image Formats</a></li>
+                <li><a href="mobile-first.html">Mobile First</a></li>
+                <li><a href="performance-test.html">Performance Test</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <h2>Before vs After Comparison</h2>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="originalSize">0</div>
+                        <div class="stat-label">Original Size (KB)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="minifiedSize">0</div>
+                        <div class="stat-label">Minified Size (KB)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="reductionPercent">0%</div>
+                        <div class="stat-label">Size Reduction</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="loadTimeReduction">0%</div>
+                        <div class="stat-label">Load Time Reduction</div>
+                    </div>
+                </div>
+
+                <div class="comparison-wrapper">
+                    <div>
+                        <h3>Original CSS (Unminified)</h3>
+                        <div class="code-block">
+/* Main Stylesheet */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    color: #333333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+}
+                        </div>
+                        <p><strong>Size:</strong> <span id="originalCssSize">2.5 KB</span></p>
+                    </div>
+                    
+                    <div>
+                        <h3>Minified CSS</h3>
+                        <div class="code-block minified">
+body{font-family:Arial,sans-serif;margin:0;padding:0;background:#fff;color:#333}.container{max-width:1200px;margin:0 auto;padding:20px}.header{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:60px 20px;text-align:center}
+                        </div>
+                        <p><strong>Size:</strong> <span id="minifiedCssSize">1.2 KB</span></p>
+                    </div>
+                </div>
+
+                <div class="comparison-wrapper">
+                    <div>
+                        <h3>Original JavaScript (Unminified)</h3>
+                        <div class="code-block">
+// Initialize the application
+function initializeApp() {
+    const container = document.getElementById('container');
+    if (container) {
+        container.innerHTML = 'Hello World';
+    }
+}
+
+// Event listener for button click
+document.addEventListener('DOMContentLoaded', function() {
+    const button = document.querySelector('.btn');
+    if (button) {
+        button.addEventListener('click', function() {
+            alert('Button clicked!');
+        });
+    }
+});
+                        </div>
+                        <p><strong>Size:</strong> <span id="originalJsSize">0.8 KB</span></p>
+                    </div>
+                    
+                    <div>
+                        <h3>Minified JavaScript</h3>
+                        <div class="code-block minified">
+function initializeApp(){const e=document.getElementById('container');e&&(e.innerHTML='Hello World')}document.addEventListener('DOMContentLoaded',function(){const e=document.querySelector('.btn');e&&e.addEventListener('click',function(){alert('Button clicked!')})});
+                        </div>
+                        <p><strong>Size:</strong> <span id="minifiedJsSize">0.4 KB</span></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Bundling Multiple Files</h3>
+                    <p>Instead of loading multiple CSS/JS files separately, bundle them into single files:</p>
+                    <div class="comparison-table">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>HTTP Requests</th>
+                                    <th>Total Size</th>
+                                    <th>Load Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Separate Files (5 CSS + 3 JS)</td>
+                                    <td>8 requests</td>
+                                    <td>125 KB</td>
+                                    <td>850ms</td>
+                                </tr>
+                                <tr>
+                                    <td>Bundled (1 CSS + 1 JS)</td>
+                                    <td>2 requests</td>
+                                    <td>45 KB (minified)</td>
+                                    <td>320ms</td>
+                                </tr>
+                                <tr style="background:#e8f5e9">
+                                    <td><strong>Improvement</strong></td>
+                                    <td><strong>-75%</strong></td>
+                                    <td><strong>-64%</strong></td>
+                                    <td><strong>-62%</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Business Impact</h3>
+                    <ul style="line-height:2">
+                        <li><strong>Faster Load Times:</strong> 62% reduction means better user experience</li>
+                        <li><strong>Lower Bandwidth:</strong> 64% smaller files reduce hosting costs</li>
+                        <li><strong>Better SEO:</strong> Google considers page speed in rankings</li>
+                        <li><strong>Higher Conversion:</strong> 1 second delay = 7% conversion loss</li>
+                        <li><strong>Mobile Performance:</strong> Critical for users on slower connections</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Performance Demo</p>
+        </div>
+    </footer>
+
+    <script>
+        // Calculate and display metrics
+        document.addEventListener('DOMContentLoaded', function() {
+            const original = 125;
+            const minified = 45;
+            const reduction = ((original - minified) / original * 100).toFixed(0);
+            
+            document.getElementById('originalSize').textContent = original;
+            document.getElementById('minifiedSize').textContent = minified;
+            document.getElementById('reductionPercent').textContent = reduction + '%';
+            document.getElementById('loadTimeReduction').textContent = '62%';
+        });
+    </script>
+</body>
+</html>

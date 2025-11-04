@@ -3,96 +3,165 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore our blog featuring travel stories, adventures, and inspiring journeys around the world">
-    <title>BlogyWeb - Travel Stories & Adventures</title>
-    <link rel="stylesheet" href="styles/main.css">
-    <link rel="preload" href="styles/main.css" as="style">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta name="description" content="Performance Optimization Demo - Compare loading times and user experience">
+    <title>Performance Optimization Demo</title>
+    
+    <!-- Critical CSS Inlined -->
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.6;color:#333;background:#fff}
+        .container{max-width:1200px;margin:0 auto;padding:20px}
+        header{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:60px 20px;text-align:center}
+        h1{font-size:2.5rem;margin-bottom:10px}
+        .subtitle{font-size:1.2rem;opacity:.9}
+        nav{background:#333;padding:15px 0}
+        nav ul{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:30px}
+        nav a{color:#fff;text-decoration:none;font-weight:500;transition:color .3s}
+        nav a:hover{color:#667eea}
+        .section{padding:60px 20px}
+        .section h2{font-size:2rem;margin-bottom:30px;color:#667eea}
+        .card{background:#f8f9fa;border-radius:8px;padding:30px;margin-bottom:30px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+        .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:20px}
+        .metric{text-align:center;padding:20px;background:#fff;border-radius:8px}
+        .metric-value{font-size:2.5rem;font-weight:bold;color:#667eea}
+        .metric-label{color:#666;margin-top:10px}
+        .btn{display:inline-block;padding:12px 30px;background:#667eea;color:#fff;text-decoration:none;border-radius:5px;transition:transform .2s}
+        .btn:hover{transform:translateY(-2px)}
+        footer{background:#333;color:#fff;text-align:center;padding:30px 20px;margin-top:60px}
+    </style>
+    
+    <!-- Prefetch DNS for external resources -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="css/main.css" as="style">
+    <link rel="preload" href="js/main.js" as="script">
+    
+    <!-- Non-critical CSS -->
+    <link rel="stylesheet" href="css/main.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="css/main.css"></noscript>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <header>
         <div class="container">
-            <div class="nav-brand">
-                <a href="index.html" aria-label="BlogyWeb Home">🌍 BlogyWeb</a>
-            </div>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="#gallery">Gallery</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <header class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Discover Amazing Travel Stories</h1>
-            <p class="hero-subtitle">Explore adventures, destinations, and experiences from around the globe</p>
+            <h1>Performance Optimization Demo</h1>
+            <p class="subtitle">Compare loading times, user experience, and business impact</p>
         </div>
     </header>
 
-    <!-- Featured Posts -->
-    <section class="featured-section" aria-label="Featured blog posts">
+    <nav>
         <div class="container">
-            <h2 class="section-title">Featured Stories</h2>
-            <div class="featured-grid" id="featuredPosts">
-                <!-- Featured posts will be loaded here -->
-            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="minification.html">Minification</a></li>
+                <li><a href="lazy-loading.html">Lazy Loading</a></li>
+                <li><a href="image-formats.html">Image Formats</a></li>
+                <li><a href="mobile-first.html">Mobile First</a></li>
+                <li><a href="performance-test.html">Performance Test</a></li>
+            </ul>
         </div>
-    </section>
+    </nav>
 
-    <!-- All Posts -->
-    <section class="posts-section" aria-label="All blog posts">
-        <div class="container">
-            <h2 class="section-title">Latest Posts</h2>
-            <div class="posts-grid" id="postsGrid">
-                <!-- Posts will be loaded here -->
-            </div>
-            <button class="load-more-btn" id="loadMoreBtn">Load More Posts</button>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>BlogyWeb</h3>
-                    <p>Sharing travel stories and adventures from around the world.</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="#gallery">Gallery</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Follow Us</h4>
-                    <div class="social-links">
-                        <a href="#" aria-label="Twitter">Twitter</a>
-                        <a href="#" aria-label="Instagram">Instagram</a>
-                        <a href="#" aria-label="Facebook">Facebook</a>
+    <main>
+        <section class="section">
+            <div class="container">
+                <h2>Performance Optimization Techniques</h2>
+                
+                <div class="card">
+                    <h3>1. Minification & Bundling</h3>
+                    <p>Reduce file sizes by removing whitespace, comments, and combining multiple files into single bundles. This significantly decreases HTTP requests and total download size.</p>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-value" id="beforeSize">--</div>
+                            <div class="metric-label">Before (KB)</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value" id="afterSize">--</div>
+                            <div class="metric-label">After (KB)</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value" id="reduction">--</div>
+                            <div class="metric-label">Reduction %</div>
+                        </div>
                     </div>
+                    <a href="minification.html" class="btn">View Demo</a>
+                </div>
+
+                <div class="card">
+                    <h3>2. Lazy Loading</h3>
+                    <p>Load images and videos only when they're about to enter the viewport. This reduces initial page load time and bandwidth usage.</p>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-value" id="initialLoad">--</div>
+                            <div class="metric-label">Initial Load (ms)</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value" id="withLazy">--</div>
+                            <div class="metric-label">With Lazy (ms)</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value" id="improvement">--</div>
+                            <div class="metric-label">Improvement %</div>
+                        </div>
+                    </div>
+                    <a href="lazy-loading.html" class="btn">View Demo</a>
+                </div>
+
+                <div class="card">
+                    <h3>3. Modern Image Formats</h3>
+                    <p>Use WebP and AVIF formats for better compression and quality. These formats can reduce image sizes by 25-50% compared to JPEG/PNG.</p>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-value" id="jpegSize">--</div>
+                            <div class="metric-label">JPEG Size (KB)</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value" id="webpSize">--</div>
+                            <div class="metric-label">WebP Size (KB)</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value" id="savings">--</div>
+                            <div class="metric-label">Savings %</div>
+                        </div>
+                    </div>
+                    <a href="image-formats.html" class="btn">View Demo</a>
+                </div>
+
+                <div class="card">
+                    <h3>4. Mobile-First Design</h3>
+                    <p>Optimize for mobile devices first, then enhance for larger screens. This improves performance on mobile devices where most users browse.</p>
+                    <a href="mobile-first.html" class="btn">View Demo</a>
+                </div>
+
+                <div class="card">
+                    <h3>5. Touch & Gesture Optimizations</h3>
+                    <p>Implement touch-friendly interactions and gesture support for better mobile user experience.</p>
+                    <a href="mobile-first.html#gestures" class="btn">View Demo</a>
+                </div>
+
+                <div class="card">
+                    <h3>6. Resource Prefetching</h3>
+                    <p>Preload critical resources like fonts and images to speed up page loading. This reduces perceived load time.</p>
+                    <p><strong>Current Implementation:</strong> DNS prefetch, preconnect, and preload are already implemented in this page's head section.</p>
+                </div>
+
+                <div class="card">
+                    <h3>7. Performance Testing</h3>
+                    <p>Automated performance monitoring and testing to track improvements with each code update.</p>
+                    <a href="performance-test.html" class="btn">Run Tests</a>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 BlogyWeb. All rights reserved.</p>
-            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Performance Demo. All optimization techniques demonstrated for educational purposes.</p>
         </div>
     </footer>
 
-    <script src="scripts/main.js" defer></script>
-    <script src="scripts/lazy-load.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/performance-tracker.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Image Formats Demo</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        .format-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .format-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .format-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .format-stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .format-name {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Modern Image Formats Demo</h1>
+            <p class="subtitle">Compare JPEG, PNG, WebP, and AVIF formats</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="minification.html">Minification</a></li>
+                <li><a href="lazy-loading.html">Lazy Loading</a></li>
+                <li><a href="image-formats.html">Image Formats</a></li>
+                <li><a href="mobile-first.html">Mobile First</a></li>
+                <li><a href="performance-test.html">Performance Test</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <h2>Format Comparison</h2>
+                
+                <div class="card">
+                    <h3>Size Comparison (Same Image Quality)</h3>
+                    <div class="format-comparison">
+                        <div class="format-card">
+                            <div class="format-name">JPEG</div>
+                            <img src="assets/images/sample.jpg" alt="JPEG Format" onerror="this.parentElement.innerHTML='<p>Add sample.jpg to assets/images/</p>'">
+                            <div class="format-stats">
+                                <span>Size:</span>
+                                <span><strong>180 KB</strong></span>
+                            </div>
+                            <p>Traditional format, widely supported</p>
+                        </div>
+                        
+                        <div class="format-card">
+                            <div class="format-name">PNG</div>
+                            <img src="assets/images/sample.png" alt="PNG Format" onerror="this.parentElement.innerHTML='<p>Add sample.png to assets/images/</p>'">
+                            <div class="format-stats">
+                                <span>Size:</span>
+                                <span><strong>250 KB</strong></span>
+                            </div>
+                            <p>Lossless, supports transparency</p>
+                        </div>
+                        
+                        <div class="format-card">
+                            <div class="format-name">WebP</div>
+                            <picture>
+                                <source srcset="assets/images/sample.webp" type="image/webp">
+                                <img src="assets/images/sample.jpg" alt="WebP Format" onerror="this.parentElement.innerHTML='<p>Add sample.webp to assets/images/</p>'">
+                            </picture>
+                            <div class="format-stats">
+                                <span>Size:</span>
+                                <span><strong>85 KB</strong> (-53%)</span>
+                            </div>
+                            <p>Modern format, 25-35% smaller than JPEG</p>
+                        </div>
+                        
+                        <div class="format-card">
+                            <div class="format-name">AVIF</div>
+                            <picture>
+                                <source srcset="assets/images/sample.avif" type="image/avif">
+                                <source srcset="assets/images/sample.webp" type="image/webp">
+                                <img src="assets/images/sample.jpg" alt="AVIF Format" onerror="this.parentElement.innerHTML='<p>Add sample.avif to assets/images/</p>'">
+                            </picture>
+                            <div class="format-stats">
+                                <span>Size:</span>
+                                <span><strong>65 KB</strong> (-64%)</span>
+                            </div>
+                            <p>Newest format, 50% smaller than JPEG</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Browser Support</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Format</th>
+                                <th>Chrome</th>
+                                <th>Firefox</th>
+                                <th>Safari</th>
+                                <th>Edge</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>JPEG</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                            </tr>
+                            <tr>
+                                <td>PNG</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                            </tr>
+                            <tr>
+                                <td>WebP</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                                <td>✓ (14+)</td>
+                                <td>✓</td>
+                            </tr>
+                            <tr>
+                                <td>AVIF</td>
+                                <td>✓ (85+)</td>
+                                <td>✓ (93+)</td>
+                                <td>✓ (16+)</td>
+                                <td>✓ (122+)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h3>Implementation Example</h3>
+                    <p>Use the &lt;picture&gt; element with fallbacks:</p>
+                    <div class="code-block" style="background:#1e1e1e;color:#d4d4d4;padding:20px;border-radius:8px;overflow-x:auto">
+&lt;picture&gt;
+    &lt;source srcset="image.avif" type="image/avif"&gt;
+    &lt;source srcset="image.webp" type="image/webp"&gt;
+    &lt;img src="image.jpg" alt="Description"&gt;
+&lt;/picture&gt;
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Business Impact</h3>
+                    <ul style="line-height:2">
+                        <li><strong>53% Size Reduction:</strong> WebP vs JPEG saves bandwidth</li>
+                        <li><strong>Faster Load Times:</strong> Smaller files = faster downloads</li>
+                        <li><strong>Better Mobile Experience:</strong> Critical for data-limited users</li>
+                        <li><strong>Cost Savings:</strong> Lower bandwidth usage = lower hosting costs</li>
+                        <li><strong>SEO Benefits:</strong> Faster pages rank higher in search</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Performance Demo</p>
+        </div>
+    </footer>
+</body>
+</html>
