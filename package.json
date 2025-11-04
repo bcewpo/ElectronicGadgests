@@ -1,0 +1,22 @@
+{
+  "name": "electronic-gadgets-app",
+  "version": "1.0.0",
+  "description": "Electronic Gadgets Web Application with optimization",
+  "main": "index.html",
+  "scripts": {
+    "build": "npm run build:all",
+    "minify-html": "html-minifier-terser index.html -o dist/index.html --collapse-whitespace --remove-comments --remove-redundant-attributes --remove-script-type-attributes --remove-style-link-type-attributes --use-short-doctype --minify-css --minify-js --remove-empty-attributes",
+    "minify-js": "uglifyjs script.js -o dist/script.js -c -m --comments false",
+    "copy-assets": "copyfiles styles.css dist/",
+    "build:all": "npm run minify-html && npm run minify-js && npm run copy-assets"
+  },
+  "keywords": ["gadgets", "electronics", "ecommerce"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "html-minifier-terser": "^7.2.0",
+    "uglify-js": "^3.19.3",
+    "copyfiles": "^2.4.1"
+  }
+}
+

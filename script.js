@@ -1,55 +1,75 @@
-(function() {
-    const form = document.getElementById('studentForm');
-    const list = document.getElementById('studentsList');
-    const students = JSON.parse(localStorage.getItem('students') || '[]');
+const products = [
+    { id: 1, name: 'Smartphone Pro', price: 699, image: 'https://via.placeholder.com/300x200?text=Smartphone+Pro' },
+    { id: 2, name: 'Wireless Earbuds', price: 129, image: 'https://via.placeholder.com/300x200?text=Wireless+Earbuds' },
+    { id: 3, name: 'Smart Watch', price: 299, image: 'https://via.placeholder.com/300x200?text=Smart+Watch' },
+    { id: 4, name: 'Laptop Ultra', price: 1299, image: 'https://via.placeholder.com/300x200?text=Laptop+Ultra' },
+    { id: 5, name: 'Tablet Max', price: 499, image: 'https://via.placeholder.com/300x200?text=Tablet+Max' },
+    { id: 6, name: 'Gaming Mouse', price: 79, image: 'https://via.placeholder.com/300x200?text=Gaming+Mouse' }
+];
 
-    function renderStudents() {
-        list.innerHTML = students.length 
-            ? students.map((s, i) => `
-                <div class="student-item">
-                    <div class="student-info">
-                        <div class="student-name">${s.name}</div>
-                        <div class="student-details">
-                            ID: ${s.id}<br>
-                            Email: ${s.email}<br>
-                            Grade: ${s.grade}
-                        </div>
-                    </div>
-                    <button class="delete-btn" data-index="${i}">Delete</button>
-                </div>
-            `).join('')
-            : '<div class="empty-state"><p>No students added yet</p></div>';
+function init() {
+    renderProducts();
+    setupMenu();
+    setupContactForm();
+    setupSmoothScroll();
+}
 
-        [...list.querySelectorAll('.delete-btn')].forEach(btn => {
-            btn.addEventListener('click', e => {
-                students.splice(+e.target.dataset.index, 1);
-                localStorage.setItem('students', JSON.stringify(students));
-                renderStudents();
-            });
+function renderProducts() {
+    const grid = document.getElementById('productGrid');
+    if (!grid) return;
+    
+    grid.innerHTML = products.map(product => `
+        <div class="product-card">
+            <img src="${product.image}" alt="${product.name}" loading="lazy">
+            <h3>${product.name}</h3>
+            <div class="price">$${product.price}</div>
+            <button onclick="addToCart(${product.id})">Add to Cart</button>
+        </div>
+    `).join('');
+}
 
-            btn.addEventListener('touchstart', e => {
-                e.target.style.opacity = '0.7';
-            }, { passive: true });
-
-            btn.addEventListener('touchend', e => {
-                e.target.style.opacity = '1';
-            }, { passive: true });
+function setupMenu() {
+    const menuBtn = document.querySelector('.menu-btn');
+    const navMenu = document.querySelector('.nav-menu');
+    
+    if (menuBtn && navMenu) {
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
         });
     }
+}
 
-    form.addEventListener('submit', e => {
-        e.preventDefault();
-        students.push({
-            name: document.getElementById('name').value,
-            id: document.getElementById('id').value,
-            email: document.getElementById('email').value,
-            grade: document.getElementById('grade').value
+function setupContactForm() {
+    const form = document.getElementById('contactForm');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            form.reset();
         });
-        localStorage.setItem('students', JSON.stringify(students));
-        form.reset();
-        renderStudents();
-    });
+    }
+}
 
-    renderStudents();
-    document.addEventListener('touchstart', () => {}, { passive: true });
-})();
+function setupSmoothScroll() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            const navMenu = document.querySelector('.nav-menu');
+            if (navMenu) navMenu.classList.remove('active');
+        });
+    });
+}
+
+function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    if (product) {
+        alert(`${product.name} added to cart!`);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', init);
+
