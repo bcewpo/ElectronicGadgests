@@ -1,243 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wanderlust | Home</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <meta name="description" content="Explore our blog featuring travel stories, adventures, and inspiring journeys around the world">
+    <title>BlogyWeb - Travel Stories & Adventures</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="preload" href="styles/main.css" as="style">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
-
-<body class="font-sans">
-    <nav class="bg-white shadow-lg">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="flex justify-between">
-                <div class="flex space-x-7">
-                    <div>
-                        <a href="index.html" class="flex items-center py-4 px-2">
-                            <span class="font-semibold text-gray-500 text-2xl">Wanderlust</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="hidden md:flex items-center space-x-1">
-                    <a href="index.html"
-                        class="py-4 px-2 text-green-500 border-b-4 border-green-500 font-semibold">Home</a>
-                    <a href="destinations.html"
-                        class="py-4 px-2 text-gray-500 font-semibold hover:text-green-500 transition duration-300">Destinations</a>
-                    <a href="packages.html"
-                        class="py-4 px-2 text-gray-500 font-semibold hover:text-green-500 transition duration-300">Packages</a>
-                    <a href="about.html"
-                        class="py-4 px-2 text-gray-500 font-semibold hover:text-green-500 transition duration-300">About</a>
-                    <a href="contact.html"
-                        class="py-4 px-2 text-gray-500 font-semibold hover:text-green-500 transition duration-300">Contact</a>
-                </div>
-                <div class="md:hidden flex items-center">
-                    <button class="outline-none mobile-menu-button">
-                        <i data-feather="menu"></i>
-                    </button>
-                </div>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html" aria-label="BlogyWeb Home">🌍 BlogyWeb</a>
             </div>
-        </div>
-        <div class="hidden mobile-menu">
-            <ul class="py-2">
-                <li><a href="index.html" class="block text-sm px-2 py-4 text-white bg-green-500 font-semibold">Home</a>
-                </li>
-                <li><a href="destinations.html"
-                        class="block text-sm px-2 py-4 text-gray-500 hover:bg-green-500 hover:text-white transition duration-300">Destinations</a>
-                </li>
-                <li><a href="packages.html"
-                        class="block text-sm px-2 py-4 text-gray-500 hover:bg-green-500 hover:text-white transition duration-300">Packages</a>
-                </li>
-                <li><a href="about.html"
-                        class="block text-sm px-2 py-4 text-gray-500 hover:bg-green-500 hover:text-white transition duration-300">About</a>
-                </li>
-                <li><a href="contact.html"
-                        class="block text-sm px-2 py-4 text-gray-500 hover:bg-green-500 hover:text-white transition duration-300">Contact</a>
-                </li>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </nav>
 
-    <section class="hero min-h-screen flex items-center justify-center relative">
-        <picture class="absolute inset-0 z-0">
-            <source media="(min-width: 768px)" srcset="http://static.photos/travel/1200x630/1">
-            <img src="http://static.photos/travel/640x360/1" alt="Hero Background" class="w-full h-full object-cover">
-        </picture>
-        <div class="bg-black bg-opacity-50 w-full h-full flex items-center justify-center relative z-10">
-            <div class="text-center px-4" data-aos="fade-up">
-                <h1 class="text-5xl font-bold text-white mb-6">Discover Your Next Adventure</h1>
-                <p class="text-xl text-white mb-8">Explore the world's most beautiful destinations with our expert
-                    guides</p>
-                <a href="packages.html"
-                    class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full transition duration-300">Explore
-                    Packages</a>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Discover Amazing Travel Stories</h1>
+            <p class="hero-subtitle">Explore adventures, destinations, and experiences from around the globe</p>
+        </div>
+    </header>
+
+    <!-- Featured Posts -->
+    <section class="featured-section" aria-label="Featured blog posts">
+        <div class="container">
+            <h2 class="section-title">Featured Stories</h2>
+            <div class="featured-grid" id="featuredPosts">
+                <!-- Featured posts will be loaded here -->
             </div>
         </div>
     </section>
 
-    <section class="py-16 px-4">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">Featured Destinations</h2>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="100">
-                    <picture>
-                        <source media="(min-width: 768px)" srcset="http://static.photos/travel/640x360/2">
-                        <img src="http://static.photos/travel/400x225/2" alt="Paris" class="w-full h-48 object-cover">
-                    </picture>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">Paris, France</h3>
-                        <p class="text-gray-600 mb-4">Experience the city of love with our romantic getaway package.</p>
-                        <a href="destinations.html#paris"
-                            class="text-green-500 font-semibold hover:text-green-600">Learn More →</a>
-                    </div>
-                </div>
-                <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="200">
-                    <picture>
-                        <source media="(min-width: 768px)" srcset="http://static.photos/travel/640x360/3">
-                        <img src="http://static.photos/travel/400x225/3" alt="Tokyo" class="w-full h-48 object-cover">
-                    </picture>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">Tokyo, Japan</h3>
-                        <p class="text-gray-600 mb-4">Discover the perfect blend of tradition and modernity.</p>
-                        <a href="destinations.html#tokyo"
-                            class="text-green-500 font-semibold hover:text-green-600">Learn More →</a>
-                    </div>
-                </div>
-                <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="300">
-                    <picture>
-                        <source media="(min-width: 768px)" srcset="http://static.photos/travel/640x360/4">
-                        <img src="http://static.photos/travel/400x225/4" alt="New York"
-                            class="w-full h-48 object-cover">
-                    </picture>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">New York, USA</h3>
-                        <p class="text-gray-600 mb-4">The city that never sleeps awaits your exploration.</p>
-                        <a href="destinations.html#new-york"
-                            class="text-green-500 font-semibold hover:text-green-600">Learn More →</a>
-                    </div>
-                </div>
+    <!-- All Posts -->
+    <section class="posts-section" aria-label="All blog posts">
+        <div class="container">
+            <h2 class="section-title">Latest Posts</h2>
+            <div class="posts-grid" id="postsGrid">
+                <!-- Posts will be loaded here -->
             </div>
+            <button class="load-more-btn" id="loadMoreBtn">Load More Posts</button>
         </div>
     </section>
 
-    <section class="py-16 bg-gray-100 px-4">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">What Our Travelers Say</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="bg-white p-8 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="100">
-                    <div class="flex items-center mb-4">
-                        <img src="http://static.photos/people/200x200/1" alt="Sarah"
-                            class="w-12 h-12 rounded-full mr-4">
-                        <div>
-                            <h4 class="font-semibold">Sarah Johnson</h4>
-                            <div class="flex text-yellow-400">
-                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
-                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
-                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
-                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
-                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
-                            </div>
-                        </div>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BlogyWeb</h3>
+                    <p>Sharing travel stories and adventures from around the world.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter">Twitter</a>
+                        <a href="#" aria-label="Instagram">Instagram</a>
+                        <a href="#" aria-label="Facebook">Facebook</a>
                     </div>
-                    <p class="text-gray-600">"The Paris trip was absolutely magical! Every detail was perfectly
-                        arranged, and our guide was incredibly knowledgeable."</p>
-                </div>
-                <div class="bg-white p-8 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="200">
-                    <div class="flex items-center mb-4">
-                        <img src="http://static.photos/people/200x200/2" alt="Michael"
-                            class="w-12 h-12 rounded-full mr-4">
-                        <div>
-                            <h4 class="font-semibold">Michael Chen</h4>
-                            <div class="flex text-yellow-400">
-                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
-                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
-                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
-                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
-                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="text-gray-600">"Tokyo exceeded all expectations. The cultural experiences were authentic,
-                        and the food tours were a highlight!"</p>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <section class="py-16 bg-green-600 text-white px-4">
-        <div class="max-w-4xl mx-auto text-center">
-            <h2 class="text-3xl font-bold mb-6" data-aos="fade-up">Stay Updated</h2>
-            <p class="mb-8 text-lg" data-aos="fade-up" data-aos-delay="100">Subscribe to our newsletter for exclusive
-                travel deals and inspiration</p>
-            <form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto" data-aos="fade-up" data-aos-delay="200">
-                <input type="email" placeholder="Your email address"
-                    class="flex-grow px-4 py-3 rounded-lg text-gray-800 focus:outline-none">
-                <button type="submit"
-                    class="bg-white text-green-600 font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition duration-300">Subscribe</button>
-            </form>
-        </div>
-    </section>
-
-    <footer class="bg-gray-800 text-white py-12 px-4">
-        <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-8">
-            <div>
-                <h3 class="text-xl font-semibold mb-4">Wanderlust</h3>
-                <p class="text-gray-400">Making travel dreams come true since 2010.</p>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BlogyWeb. All rights reserved.</p>
             </div>
-            <div>
-                <h4 class="font-semibold mb-4">Quick Links</h4>
-                <ul class="space-y-2">
-                    <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
-                    <li><a href="destinations.html" class="text-gray-400 hover:text-white">Destinations</a></li>
-                    <li><a href="packages.html" class="text-gray-400 hover:text-white">Packages</a></li>
-                    <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
-                    <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="font-semibold mb-4">Contact Info</h4>
-                <ul class="text-gray-400 space-y-2">
-                    <li class="flex items-center"><i data-feather="mail" class="mr-2 w-4 h-4"></i> info@wanderlust.com
-                    </li>
-                    <li class="flex items-center"><i data-feather="phone" class="mr-2 w-4 h-4"></i> +1 (555) 123-4567
-                    </li>
-                    <li class="flex items-center"><i data-feather="map-pin" class="mr-2 w-4 h-4"></i> 123 Travel St,
-                        Adventure City</li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="font-semibold mb-4">Follow Us</h4>
-                <div class="flex space-x-4">
-                    <a href="#" class="text-gray-400 hover:text-white"><i data-feather="facebook"></i></a>
-                    <a href="#" class="text-gray-400 hover:text-white"><i data-feather="instagram"></i></a>
-                    <a href="#" class="text-gray-400 hover:text-white"><i data-feather="twitter"></i></a>
-                    <a href="#" class="text-gray-400 hover:text-white"><i data-feather="youtube"></i></a>
-                </div>
-            </div>
-        </div>
-        <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; 2023 Wanderlust. All rights reserved.</p>
         </div>
     </footer>
 
-    <script>
-        AOS.init({
-            duration: 800,
-            easing: 'ease-in-out'
-        });
-        feather.replace();
-
-        // Simple mobile menu toggle
-        const menuButton = document.querySelector('.mobile-menu-button');
-        const mobileMenu = document.querySelector('.mobile-menu');
-
-        menuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-    </script>
+    <script src="scripts/main.js" defer></script>
+    <script src="scripts/lazy-load.js" defer></script>
 </body>
-
 </html>
